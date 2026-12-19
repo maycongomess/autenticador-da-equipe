@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Como funciona o Autenticador da equipe</title>
+  <desc id="d">A Gestão cadastra a conta e a chave vai cifrada para o cofre. Quando alguém do time clica em Ver código, o servidor confere a permissão, abre a chave só na memória, calcula o código da hora e registra quem viu. A tela recebe só o código.</desc>
+  <defs>
+    <pattern id="pontos" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#1e2a3d"/></pattern>
+    <filter id="brilho" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+    <marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5b6f91"/></marker>
+    <path id="a1" d="M 300 125 L 420 125"/>
+    <path id="a2" d="M 300 385 L 420 385"/>
+    <path id="a3" d="M 595 200 L 595 280"/>
+    <path id="a4" d="M 770 350 C 830 350, 830 320, 890 320"/>
+    <path id="a5" d="M 770 430 C 830 430, 830 460, 890 460"/>
+  </defs>
+  <rect width="1280" height="540" rx="18" fill="#0b1220"/>
+  <rect width="1280" height="540" rx="18" fill="url(#pontos)"/>
+
+  <!-- setas -->
+  <g fill="none" stroke="#5b6f91" stroke-width="2" marker-end="url(#seta)">
+    <use href="#a1"/><use href="#a2"/><use href="#a4"/><use href="#a5"/>
+  </g>
+  <use href="#a3" fill="none" stroke="#f5b544" stroke-width="2" stroke-dasharray="5 6" stroke-opacity=".8"/>
+
+  <g filter="url(#brilho)">
+    <circle r="4.5" fill="#fcd34d"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#a1"/></animateMotion></circle>
+    <circle r="4.5" fill="#93c5fd"><animateMotion dur="2.2s" begin=".5s" repeatCount="indefinite"><mpath href="#a2"/></animateMotion></circle>
+    <circle r="4.5" fill="#fcd34d"><animateMotion dur="2.2s" begin="1s" repeatCount="indefinite"><mpath href="#a3"/></animateMotion></circle>
+    <circle r="4.5" fill="#86efac"><animateMotion dur="2.2s" begin="1.5s" repeatCount="indefinite"><mpath href="#a4"/></animateMotion></circle>
+    <circle r="4.5" fill="#93c5fd"><animateMotion dur="2.2s" begin="1.8s" repeatCount="indefinite"><mpath href="#a5"/></animateMotion></circle>
+  </g>
+
+  <g font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+    <!-- rótulos das setas -->
+    <text x="360" y="112" fill="#8a9bb5" font-size="13" text-anchor="middle">salva cifrada</text>
+    <text x="360" y="372" fill="#8a9bb5" font-size="13" text-anchor="middle">Ver código</text>
+    <text x="608" y="245" fill="#c9a24a" font-size="13">lê a chave</text>
+
+    <!-- Gestão -->
+    <rect x="40" y="60" width="260" height="130" rx="14" fill="#111b2e" stroke="#f5b544" stroke-opacity=".7" stroke-width="1.5"/>
+    <text x="62" y="94" fill="#fcd34d" font-size="13" font-weight="600" letter-spacing="1">GESTÃO</text>
+    <text x="62" y="122" fill="#ffffff" font-size="19" font-weight="600">Cadastra a conta</text>
+    <text x="62" y="148" fill="#9fb0c8" font-size="14">cola a chave ou o QR code,</text>
+    <text x="62" y="168" fill="#9fb0c8" font-size="14">ou importa do Google Authenticator</text>
+
+    <!-- Time -->
+    <rect x="40" y="320" width="260" height="130" rx="14" fill="#111b2e" stroke="#3b82f6" stroke-opacity=".7" stroke-width="1.5"/>
+    <text x="62" y="354" fill="#93c5fd" font-size="13" font-weight="600" letter-spacing="1">TIME</text>
+    <text x="62" y="382" fill="#ffffff" font-size="19" font-weight="600">Precisa do código</text>
+    <text x="62" y="408" fill="#9fb0c8" font-size="14">clica em Ver código,</text>
+    <text x="62" y="428" fill="#9fb0c8" font-size="14">sem pegar o celular de ninguém</text>
+
+    <!-- Cofre -->
+    <rect x="420" y="60" width="350" height="140" rx="14" fill="#1b170f" stroke="#f5b544" stroke-width="1.6"/>
+    <g transform="translate(446 88)" fill="none" stroke="#f5b544" stroke-width="2">
+      <rect x="0" y="10" width="22" height="18" rx="3"/><path d="M5 10V6a6 6 0 0 1 12 0v4"/>
+    </g>
+    <text x="480" y="108" fill="#ffffff" font-size="19" font-weight="600">Cofre</text>
+    <text x="446" y="142" fill="#9fb0c8" font-size="14">Cada chave guardada cifrada (AES-256-GCM).</text>
+    <text x="446" y="164" fill="#9fb0c8" font-size="14">A chave de cifra fica fora do banco:</text>
+    <text x="446" y="184" fill="#9fb0c8" font-size="14">quem copia o banco não lê nada.</text>
+
+    <!-- Servidor -->
+    <rect x="420" y="280" width="350" height="200" rx="14" fill="#111b2e" stroke="#2b3a55" stroke-width="1.5"/>
+    <text x="446" y="314" fill="#ffffff" font-size="19" font-weight="600">Servidor</text>
+    <g font-size="15" fill="#e5edf7">
+      <circle cx="455" cy="346" r="11" fill="#16233a" stroke="#3b82f6"/><text x="455" y="351" text-anchor="middle" font-size="12" fill="#93c5fd" font-weight="700">1</text>
+      <text x="476" y="351">Confere quem pede e o que pode ver</text>
+      <circle cx="455" cy="384" r="11" fill="#16233a" stroke="#3b82f6"/><text x="455" y="389" text-anchor="middle" font-size="12" fill="#93c5fd" font-weight="700">2</text>
+      <text x="476" y="389">Abre a chave só na memória</text>
+      <circle cx="455" cy="422" r="11" fill="#16233a" stroke="#3b82f6"/><text x="455" y="427" text-anchor="middle" font-size="12" fill="#93c5fd" font-weight="700">3</text>
+      <text x="476" y="427">Calcula o código da hora (TOTP)</text>
+      <circle cx="455" cy="460" r="11" fill="#16233a" stroke="#3b82f6"/><text x="455" y="465" text-anchor="middle" font-size="12" fill="#93c5fd" font-weight="700">4</text>
+      <text x="476" y="465">Registra quem viu e quando</text>
+    </g>
+
+    <!-- Tela -->
+    <rect x="890" y="250" width="350" height="140" rx="14" fill="#111b2e" stroke="#4ade80" stroke-opacity=".6" stroke-width="1.5"/>
+    <text x="914" y="282" fill="#86efac" font-size="13" font-weight="600" letter-spacing="1">NA TELA</text>
+    <text x="914" y="322" fill="#ffffff" font-size="30" font-weight="700" font-family="ui-monospace, Consolas, 'SF Mono', Menlo, monospace" letter-spacing="2">482 193</text>
+    <g transform="translate(1088 311)">
+      <circle r="13" fill="none" stroke="#22314b" stroke-width="3.2"/>
+      <circle r="13" fill="none" stroke="#f5b544" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="81.7" stroke-dashoffset="0" transform="rotate(-90)">
+        <animate attributeName="stroke-dashoffset" values="0;81.7" dur="30s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <text x="914" y="352" fill="#9fb0c8" font-size="14">Só o código da hora.</text>
+    <text x="914" y="371" fill="#9fb0c8" font-size="14">A chave nunca volta para a tela.</text>
+
+    <!-- Atividade -->
+    <rect x="890" y="410" width="350" height="100" rx="14" fill="#111b2e" stroke="#3b82f6" stroke-opacity=".6" stroke-width="1.5"/>
+    <text x="914" y="442" fill="#93c5fd" font-size="13" font-weight="600" letter-spacing="1">ATIVIDADE</text>
+    <circle cx="926" cy="474" r="12" fill="#f5b544"/><text x="926" y="479" text-anchor="middle" font-size="12" font-weight="700" fill="#0b1220">A</text>
+    <text x="946" y="471" fill="#ffffff" font-size="15" font-weight="600">Ana viu o código</text>
+    <text x="946" y="490" fill="#9fb0c8" font-size="13">Google · Aurora Cosméticos · agora</text>
+  </g>
+</svg>
