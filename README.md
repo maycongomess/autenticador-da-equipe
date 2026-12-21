@@ -35,6 +35,13 @@ As decisões que guiaram o projeto:
 
 Node.js · SQLite · criptografia nativa do Node (AES-256-GCM e HMAC) · TOTP (RFC 6238) · HTML e JavaScript sem framework
 
+## Resultado
+
+- **22 pessoas** pegam os códigos pelo sistema, sem depender do celular de ninguém.
+- **Mais de 2.400 códigos copiados** entre outubro e dezembro de 2026, cada um com registro de quem e quando.
+
+A primeira versão, em PHP com Laravel, é a que o time usa todo dia. A mais nova, em Node.js, é a descrita aqui. Os números somam as duas.
+
 ## Como foi feito
 
 Desenhei a solução e as regras de segurança e construí com o Claude Code. O sistema está em uso numa operação real.
